@@ -1,0 +1,10 @@
+{
+  "name": "StayFinder X",
+  "description": "A futuristic, ultra-premium hotel booking platform featuring AI-powered recommendations, cinematic showcases, and smart trip planning.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

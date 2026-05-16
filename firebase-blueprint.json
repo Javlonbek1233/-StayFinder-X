@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Hotel": {
+      "title": "Hotel",
+      "description": "A luxury hotel entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "city": { "type": "string" },
+            "country": { "type": "string" }
+          }
+        },
+        "pricePerNight": { "type": "number" },
+        "rating": { "type": "number" },
+        "images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "amenities": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["name", "location", "pricePerNight"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A hotel reservation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "hotelId": { "type": "string" },
+        "checkIn": { "type": "string", "format": "date-time" },
+        "checkOut": { "type": "string", "format": "date-time" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "hotelId", "checkIn", "checkOut", "totalPrice"]
+    }
+  },
+  "firestore": {
+    "hotels": {
+      "schema": "Hotel",
+      "description": "Collection of luxury hotels"
+    },
+    "bookings": {
+      "schema": "Booking",
+      "description": "Collection of user reservations"
+    }
+  }
+}
